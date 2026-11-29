@@ -1750,6 +1750,33 @@ button.header-icon,
   color: #5a4a2a;
 }
 
+.home-reels-cta-wrap {
+  margin: 1.1rem 0 0;
+}
+
+.home-reels-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  background: #0d4a3e;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Outfit", "Jost", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.home-reels-cta:hover {
+  background: #0a3a31;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
 .home-reels-wrap {
   position: relative;
   display: block;

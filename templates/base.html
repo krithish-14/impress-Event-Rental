@@ -11,11 +11,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=19" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20" />
   <link rel="stylesheet" href="{% static 'css/gallery.css' %}?v=7" />
   <link rel="stylesheet" href="{% static 'css/contact.css' %}" />
   <link rel="stylesheet" href="{% static 'css/product-detail.css' %}?v=14" />
-  <link rel="stylesheet" href="{% static 'css/extras.css' %}?v=55" />
+  <link rel="stylesheet" href="{% static 'css/extras.css' %}?v=56" />
   <link rel="stylesheet" href="{% static 'css/auth.css' %}?v=10" />
   {% block extra_head %}{% endblock %}
 </head>
@@ -237,23 +237,30 @@
           <img src="{% static 'images/event-rental-logo-footer.png' %}?v=2" alt="{{ site_name }}" class="main-logo2" style="background:transparent;padding:0;border-radius:0;" />
         </div>
         <p class="footer-tagline">
-          {{ site_name }} brings together luxury, comfort, and craftsmanship to create exceptional rental experiences for every celebration.
+          {{ site_tagline_long }}
         </p>
       </div>
       <div class="reveal">
         <div class="footer-heading">Contact Us</div>
         <div class="footer-info-row">
           <div class="footer-info-icon"><i class="fa-solid fa-phone"></i></div>
-          <div class="footer-info-text"><a href="tel:{{ site_phone_tel }}"> {{ site_phone }}</a></div>
+          <div class="footer-info-text"><a href="tel:{{ site_phone_tel }}">{{ site_phone }}</a></div>
         </div>
-        <div class="footer-info-row">
+        <div class="footer-heading footer-heading-locations">Our Locations</div>
+        {% for loc in site_locations %}
+        <div class="footer-info-row footer-location-row">
           <div class="footer-info-icon"><i class="fa-solid fa-location-dot"></i></div>
           <div class="footer-info-text">
-            {% for line in site_footer_address_lines %}
+            <strong>{{ loc.name }}</strong><br />
+            {% for line in loc.lines %}
               {{ line }}{% if not forloop.last %}<br />{% endif %}
             {% endfor %}
+            {% if loc.map_url %}
+            <br /><a href="{{ loc.map_url }}" target="_blank" rel="noopener noreferrer">View on map</a>
+            {% endif %}
           </div>
         </div>
+        {% endfor %}
       </div>
       <div class="reveal">
         <div class="footer-heading">Quick Links</div>
@@ -269,7 +276,7 @@
     </div>
     <div class="footer-bottom">
       <div class="footer-copy">
-        © {% now "Y" %} developed by
+        © {% now "Y" %} Impress Event Rentals. All Rights Reserved. Designed and developed by
         <a href="https://jodbs.com/" class="footer-dev-link" target="_blank" rel="noopener noreferrer">JOD Business Services</a>
       </div>
       <div class="footer-links">

@@ -65,20 +65,18 @@
     <div class="welcome-left">
       <h2>
         Welcome to<br />
-        <span>Event Rental</span>
+        <span>Impress Event Rentals</span>
       </h2>
     </div>
     <div class="welcome-right">
       <p>
-        Event Rental offers a distinguished collection of sheds and stages, chairs, tables,
-        barricades, aircoolers, crockery, décor, tech support, and designer lighting
-        crafted for weddings, corporate events, exhibitions, VIP lounges, and special celebrations.
+        Every event comes with its own setup requirements. From chairs, sofas and tables to tents,
+        sheds, stages, lighting and cooling equipment, Impress Event Rentals brings together the
+        essentials that help turn an empty venue into an event-ready space.
       </p>
       <p>
-        With a focus on comfort, style, and sophistication, we provide rental
-        solutions that elevate venue aesthetics and enhance guest experiences.
-        Our carefully curated collections help create memorable event
-        environments that leave a lasting impression.
+        Whether it's a wedding, corporate gathering, exhibition or private celebration, explore a
+        versatile range of rental solutions to find what your occasion calls for.
       </p>
     </div>
   </div>
@@ -118,15 +116,16 @@
 
   <div class="col-header">
     <h1>Our <span>Collections</span></h1>
-    <p class="col-subtitle">Signature Rentals for Every Occasion</p>
+    <p class="col-subtitle">Explore Our Rental Range</p>
     <div class="divider-ornament">
       <div class="divider-line"></div>
       <div class="divider-diamond"></div>
       <div class="divider-line"></div>
     </div>
     <p class="col-desc">
-      Discover thoughtfully curated rental collections designed to elevate
-      weddings, corporate events, luxury celebrations and hospitality experiences.
+      <strong>Everything Your Event Needs, All in One Place</strong><br />
+      From event structures and furniture to catering and cooling equipment, explore rental
+      essentials for every part of your event setup.
     </p>
   </div>
 
@@ -164,17 +163,23 @@
 {% if home_reels %}
 <section class="home-reels" aria-label="Instagram Reels" data-home-reels>
   <div class="home-reels-head">
-    <p class="home-reels-eyebrow"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</p>
-    <h2>Instagram <span>Reels</span></h2>
+    <p class="home-reels-eyebrow"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram Feed</p>
+    <h2>From Our <span>Instagram Feed</span></h2>
     <div class="divider-ornament">
       <div class="divider-line"></div>
       <div class="divider-diamond"></div>
       <div class="divider-line"></div>
     </div>
     <p class="home-reels-desc">
-      Watch our latest setups, styling moments, and behind-the-scenes event stories —
-      straight from Instagram.
+      A closer look at recent setups, product highlights and moments from the events we support.
     </p>
+    {% if site_instagram %}
+    <p class="home-reels-cta-wrap">
+      <a class="home-reels-cta" href="{{ site_instagram }}" target="_blank" rel="noopener noreferrer">
+        Follow Us on Instagram
+      </a>
+    </p>
+    {% endif %}
   </div>
   <div class="home-reels-wrap">
     <button type="button" class="home-reels-nav home-reels-prev" data-reels-prev aria-label="Previous reels">
@@ -262,7 +267,7 @@
 <section class="home-reviews" aria-label="Google reviews">
   <div class="home-reviews-inner">
     <div class="col-header home-reviews-head">
-      <h1>Guest <span>Reviews</span></h1>
+      <h1>Google <span>Reviews</span></h1>
       <p class="col-subtitle">From Google · Impress Decors</p>
       <div class="divider-ornament">
         <div class="divider-line"></div>
@@ -270,7 +275,7 @@
         <div class="divider-line"></div>
       </div>
       <p class="col-desc">
-        Real Google reviews from customers who rented with Impress Decors &amp; Event Rental.
+        Feedback shared by customers on Google about their experience with the Impress team.
       </p>
     </div>
 
@@ -293,7 +298,7 @@
         rel="noopener noreferrer"
       >
         <i class="fa-brands fa-google" aria-hidden="true"></i>
-        Review us on Google
+        Read Reviews on Google
       </a>
     </div>
 
@@ -441,15 +446,15 @@
 <section class="ss-showcase" aria-label="Signature Seating">
   <div class="ss-showcase-inner">
     <div class="col-header ss-showcase-head">
-      <h1>Signature <span>Seating</span></h1>
       <p class="col-subtitle">Impress Signature Seating</p>
+      <h1>Signature <span>Seating</span></h1>
       <div class="divider-ornament">
         <div class="divider-line"></div>
         <div class="divider-diamond"></div>
         <div class="divider-line"></div>
       </div>
       <p class="col-desc">
-        Curated chairs, sofas, and diwans with a premium rental finish.
+        Explore a dedicated seating range for stage arrangements, guest areas and lounge settings.
       </p>
     </div>
 

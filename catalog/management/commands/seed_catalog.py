@@ -8,6 +8,12 @@ from django.core.management.base import BaseCommand
 from django.utils.text import slugify
 
 from catalog.models import Brand, Category, Product
+from catalog.product_copy import (
+    EVENT_RENTAL_CATEGORIES,
+    EVENT_RENTAL_PRODUCTS,
+    SIGNATURE_SEATING_PRODUCTS,
+    lookup_product,
+)
 from catalog.signature_seating_catalog import (
     SIGNATURE_SEATING_BRAND,
     SIGNATURE_SEATING_COLLECTIONS,
@@ -18,10 +24,6 @@ SS_PRODUCT_ROOT = (
     Path(settings.BASE_DIR) / "static" / "images" / "signature-seating" / "products"
 )
 IMAGE_SUFFIXES = {".webp", ".jpg", ".jpeg", ".png", ".gif"}
-
-DISPLAY_NAMES = {
-    "arabian tent": "Sheds & Stage",
-}
 
 ICONS = {
     "air-cooler": "fa-solid fa-fan",
@@ -36,10 +38,13 @@ ICONS = {
 
 EVENT_RENTAL_BRAND = {
     "slug": "event-rental",
-    "name": "Event Rental",
-    "short_name": "Event Rental",
-    "tagline": "Premium Rentals for Every Celebration",
-    "description": "Sheds, stages, tables, catering, décor, and event infrastructure.",
+    "name": "Impress Event Rentals",
+    "short_name": "Event Rentals",
+    "tagline": "Everything Your Event Needs, All in One Place",
+    "description": (
+        "From furniture and seating to tents, stages, lighting and cooling equipment, "
+        "we bring together the essentials for occasions of every scale."
+    ),
     "logo_url": "/static/images/brands/event-rentals.png",
     "is_active": True,
     "is_primary": True,
@@ -72,11 +77,21 @@ def category_cover(folder, images):
     return images[0]
 
 
-def product_description(name, category_name, brand_name):
+def product_description(name, category_name, brand_name, catalogue=None):
+    hit = lookup_product(name, catalogue or {})
+    if hit and hit.get("description"):
+        return hit["description"]
     return (
         f"The {name} is part of the {brand_name} {category_name.lower()} collection, "
         "available to rent for weddings, corporate events, exhibitions, and celebrations."
     )
+
+
+def resolve_product_name(stem, catalogue=None):
+    hit = lookup_product(stem, catalogue or {})
+    if hit and hit.get("name"):
+        return hit["name"]
+    return pretty_name(stem)
 
 
 class Command(BaseCommand):
@@ -114,23 +129,32 @@ class Command(BaseCommand):
             if not images:
                 continue
             folder_slug = slugify(folder.name) or f"category-{index}"
-            name = DISPLAY_NAMES.get(folder.name.casefold(), folder.name)
+            meta = EVENT_RENTAL_CATEGORIES.get(folder_slug, {})
+            name = meta.get("name") or folder.name
             categories.append(
                 {
                     "slug": folder_slug,
                     "name": name,
                     "nav_label": name,
                     "subtitle": name,
-                    "description": f"{name} available for event rental.",
+                    "description": meta.get(
+                        "description", f"{name} available for event rental."
+                    ),
                     "image_url": static_url(category_cover(folder, images)),
                     "icon": ICONS.get(folder_slug, "fa-solid fa-box"),
-                    "sort_order": index,
+                    "sort_order": meta.get("sort_order", index),
                     "featured_on_home": True,
                 }
             )
             items = []
             for image in images:
-                items.append((pretty_name(image.stem), static_url(image)))
+                items.append(
+                    (
+                        resolve_product_name(image.stem, EVENT_RENTAL_PRODUCTS),
+                        static_url(image),
+                        image.stem,
+                    )
+                )
             products[folder_slug] = items
         return categories, products
 
@@ -150,9 +174,19 @@ class Command(BaseCommand):
             )
 
         keep_product_slugs = []
+        copy_map = (
+            SIGNATURE_SEATING_PRODUCTS
+            if brand.slug == "impress-signature-seating"
+            else EVENT_RENTAL_PRODUCTS
+        )
         for slug, items in products_map.items():
             category = Category.objects.get(slug=slug)
-            for index, (name, image_url) in enumerate(items, start=1):
+            for index, item in enumerate(items, start=1):
+                if len(item) == 3:
+                    name, image_url, stem = item
+                else:
+                    name, image_url = item
+                    stem = name
                 product_slug = f"{slug}-{slugify(name)[:80]}"
                 if product_slug in keep_product_slugs:
                     product_slug = f"{product_slug}-{index}"
@@ -167,7 +201,7 @@ class Command(BaseCommand):
                         "qty": "50",
                         "style": "",
                         "description": product_description(
-                            name, category.name, brand.name
+                            stem, category.name, brand.name, copy_map
                         ),
                         "sort_order": index,
                         "is_active": True,
@@ -196,7 +230,13 @@ class Command(BaseCommand):
             for path in folder.iterdir()
             if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
         ):
-            items.append((pretty_name(image.stem), static_url(image)))
+            items.append(
+                (
+                    resolve_product_name(image.stem, SIGNATURE_SEATING_PRODUCTS),
+                    static_url(image),
+                    image.stem,
+                )
+            )
         return items
 
     def seed_signature_seating(self, brand):

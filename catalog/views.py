@@ -86,7 +86,9 @@ def _primary_brand():
 
 def home(request):
     brand = _primary_brand()
-    featured = Category.objects.filter(featured_on_home=True)
+    featured = Category.objects.filter(featured_on_home=True).order_by(
+        "sort_order", "name"
+    )
     if brand:
         featured = featured.filter(brand=brand)
     return render(

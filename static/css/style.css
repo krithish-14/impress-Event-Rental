@@ -696,6 +696,28 @@ footer .main-logo2 {
   margin-bottom: 17px;
 }
 
+.footer-heading-locations {
+  margin-top: 22px;
+  font-size: 20px;
+}
+
+.footer-location-row {
+  margin-bottom: 16px;
+}
+
+.footer-location-row strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.contact-location-block {
+  margin: 0 0 1rem;
+}
+
+.contact-location-block:last-child {
+  margin-bottom: 0;
+}
+
 .footer-info-row {
   display: flex;
   align-items: flex-start;

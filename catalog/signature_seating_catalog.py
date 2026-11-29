@@ -4,9 +4,9 @@ SIGNATURE_SEATING_BRAND = {
     "slug": "impress-signature-seating",
     "name": "Impress Signature Seating",
     "short_name": "Signature Seating",
-    "tagline": "Luxury seating for weddings and premium events",
+    "tagline": "Explore a dedicated seating range for stage arrangements, guest areas and lounge settings.",
     "description": (
-        "Curated sofas, diwans, and chairs for weddings, receptions, and VIP lounges."
+        "Explore a dedicated seating range for stage arrangements, guest areas and lounge settings."
     ),
     "logo_url": "/static/images/brands/signature-seating.png",
     "is_active": True,
@@ -21,7 +21,9 @@ SIGNATURE_SEATING_COLLECTIONS = [
         "name": "Sofa",
         "nav_label": "Sofa",
         "subtitle": "Sofa",
-        "description": "Sofa collection for Impress Signature Seating.",
+        "description": (
+            "A dedicated sofa range for stage arrangements, guest areas and lounge settings."
+        ),
         "icon": "fa-solid fa-couch",
         "sort_order": 1,
         "featured_on_home": False,
@@ -33,7 +35,9 @@ SIGNATURE_SEATING_COLLECTIONS = [
         "name": "Diwan",
         "nav_label": "Diwan",
         "subtitle": "Diwan",
-        "description": "Diwan collection for Impress Signature Seating.",
+        "description": (
+            "A dedicated diwan range for stage arrangements, guest areas and lounge settings."
+        ),
         "icon": "fa-solid fa-bed",
         "sort_order": 2,
         "featured_on_home": False,
@@ -45,7 +49,9 @@ SIGNATURE_SEATING_COLLECTIONS = [
         "name": "Chairs",
         "nav_label": "Chairs",
         "subtitle": "Chairs",
-        "description": "Chairs collection for Impress Signature Seating.",
+        "description": (
+            "A dedicated chair range for stage arrangements, guest areas and lounge settings."
+        ),
         "icon": "fa-solid fa-chair",
         "sort_order": 3,
         "featured_on_home": False,

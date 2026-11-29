@@ -142,27 +142,50 @@ LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
-SITE_NAME = "Event Rental"
-SITE_TAGLINE = "Premium Rentals for Every Celebration"
-SITE_PHONE = "+91 98765 43210"
-SITE_PHONE_TEL = "+919876543210"
-SITE_WHATSAPP = "919876543210"
-SITE_EMAIL = "hello@eventrental.in"
+SITE_NAME = "Impress Event Rentals"
+SITE_TAGLINE = "Everything Your Event Needs, All in One Place"
+SITE_PHONE = "9087210003"
+SITE_PHONE_TEL = "+919087210003"
+SITE_WHATSAPP = "919087210003"
+SITE_EMAIL = "info@impressdecors.com"
+SITE_INSTAGRAM = "https://www.instagram.com/impressdecors/"
+AMOGA_PHONE = "9840080401"
+AMOGA_PHONE_TEL = "+919840080401"
 SITE_ADDRESS_LINES = [
-    "127, East, 96, 3rd Main Rd,",
     "Industrial Estate, Perungudi,",
     "Chennai, Tamil Nadu 600096",
 ]
 SITE_FOOTER_ADDRESS_LINES = [
-    "Sea City Main Road,",
-    "Near Aruna Farm Lane,",
-    "Kezhur Redikuppam,",
-    "East Coast Road (ECR),",
-    "Chennai – 603112.",
+    "Industrial Estate, Perungudi,",
+    "Chennai, Tamil Nadu 600096",
+]
+SITE_LOCATIONS = [
+    {
+        "name": "Impress Decors",
+        "lines": [
+            "Industrial Estate, Perungudi,",
+            "Chennai, Tamil Nadu 600096",
+        ],
+        "map_url": "https://maps.app.goo.gl/4iDFehky3LVfgLAj8",
+    },
+    {
+        "name": "Impress Signature Seating",
+        "lines": [
+            "Toll Plaza, Sea City Main Road, East Coast Rd,",
+            "near Aruna Farm Lane, near Uthandi,",
+            "Kannathur Reddy Kuppam, Chennai, Tamil Nadu 603112",
+        ],
+        "map_url": "https://maps.app.goo.gl/CjLyXTKX1NgrQgUt9",
+    },
 ]
 SITE_MAP_EMBED = (
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.195587118873"
     "!2d80.24812969999999!3d12.959332999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768"
     "!4f13.1!3m3!1m2!1s0x3a525d112e919141%3A0x4fe2e097091736a2!2sImpress%20Decors"
     "!5e0!3m2!1sen!2sin!4v1781339507632!5m2!1sen!2sin"
+)
+SITE_TAGLINE_LONG = (
+    "Your one-stop destination for event rental solutions. From furniture and seating "
+    "to tents, stages, lighting and cooling equipment, we bring together the essentials "
+    "for occasions of every scale."
 )

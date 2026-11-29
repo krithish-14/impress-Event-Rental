@@ -22,6 +22,5 @@ Password: `admin123`
 - Home — hero slider, partner ribbon, welcome, collection cards
 - Collections — Seating, Tables, Tents, Lighting
 - Product detail — quote + WhatsApp
-- Event Solutions
 - Gallery — search, filters, lightbox
 - Contact — inquiry form saved to Django admin

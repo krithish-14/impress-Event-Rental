@@ -55,10 +55,6 @@
             </div>
           </li>
           <li class="separator"></li>
-          <li class="{% if url_name == 'event_solutions' %}active{% endif %}">
-            <a href="{% url 'event_solutions' %}">EVENT SOLUTIONS</a>
-          </li>
-          <li class="separator"></li>
           <li class="{% if url_name == 'gallery' %}active{% endif %}">
             <a href="{% url 'gallery' %}">GALLERY</a>
           </li>
@@ -207,7 +203,6 @@
             {% endfor %}
           </ul>
         </li>
-        <li><a href="{% url 'event_solutions' %}">EVENT SOLUTIONS</a></li>
         <li><a href="{% url 'gallery' %}">GALLERY</a></li>
         <li><a href="{% url 'amoga_decor' %}"{% if url_name == 'amoga_decor' %} class="active"{% endif %}>DECOR ENQUIRY</a></li>
         <li><a href="{% url 'contact' %}">CONTACT</a></li>
@@ -266,7 +261,6 @@
           <ul>
             <li><a href="{% url 'home' %}">Home</a></li>
             <li><a href="{% url 'collections' %}">Collections</a></li>
-            <li><a href="{% url 'event_solutions' %}">Event Solutions</a></li>
             <li><a href="{% url 'gallery' %}">Gallery</a></li>
             <li><a href="{% url 'contact' %}">Contact Us</a></li>
           </ul>

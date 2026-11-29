@@ -391,66 +391,6 @@ def gallery(request):
     return render(request, "gallery.html", context)
 
 
-def event_solutions(request):
-    solutions = [
-        {
-            "title": "Weddings",
-            "subtitle": "Luxury Wedding Rentals for Exceptional Celebrations",
-            "text": "Create an unforgettable wedding with premium tents, banquet seating, designer tables, lighting, and décor crafted for grand weddings, destination celebrations, beach ceremonies, and receptions. Thoughtfully curated rental arrangements enhance guest comfort while adding elegance to every venue.",
-            "img": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80",
-            "alt": "Luxury wedding rental setup",
-            "reverse": False,
-            "collection_slug": "fancy-tables",
-        },
-        {
-            "title": "Corporate Events",
-            "subtitle": "Executive Rental Solutions for Professional Gatherings",
-            "text": "Enhance conferences, leadership summits, annual meetings, and award ceremonies with executive seating, stage décor, lounge furniture, and hospitality setups that reflect professionalism and excellence.",
-            "img": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=80",
-            "alt": "Corporate event rental setup",
-            "reverse": True,
-            "collection_slug": "arabian-tent",
-        },
-        {
-            "title": "Product Launches",
-            "subtitle": "Sophisticated Rentals for Brand Unveilings",
-            "text": "Make a strong impression with VIP chairs, designer sofas, contemporary lounge seating, lighting, and staging that create inviting spaces for guests, media, and stakeholders.",
-            "img": "https://images.unsplash.com/photo-1492684223060-4260edd08c18?auto=format&fit=crop&w=1400&q=80",
-            "alt": "Product launch event rental",
-            "reverse": False,
-            "collection_slug": "decorative",
-        },
-        {
-            "title": "Exhibitions",
-            "subtitle": "Premium Rentals for Exhibitions and Trade Shows",
-            "text": "Create welcoming exhibition spaces with reception seating, designer chairs, lounge furniture, and canopy setups that encourage networking and visitor engagement.",
-            "img": "https://images.unsplash.com/photo-1505373877841-8d25f7d74e08?auto=format&fit=crop&w=1400&q=80",
-            "alt": "Exhibition rental setup",
-            "reverse": True,
-            "collection_slug": "mojo-barricade",
-        },
-        {
-            "title": "VIP Lounges",
-            "subtitle": "Exclusive Rentals for Distinguished Guests",
-            "text": "Deliver a premium hospitality experience with statement sofas, royal seating, lighting, and lounge furniture that combine comfort with sophistication for exclusive guest zones.",
-            "img": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1400&q=80",
-            "alt": "VIP lounge rental",
-            "reverse": False,
-            "collection_slug": "ss-sofa",
-        },
-        {
-            "title": "Special Celebrations",
-            "subtitle": "Elegant Rentals for Memorable Occasions",
-            "text": "Add sophistication to anniversaries, engagements, birthdays, cultural events, and festive occasions with tents, tables, lighting, and stylish lounge furniture designed for every celebration.",
-            "img": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=80",
-            "alt": "Special celebration rental",
-            "reverse": True,
-            "collection_slug": "tables",
-        },
-    ]
-    return render(request, "event_solutions.html", {"solutions": solutions})
-
-
 def contact(request):
     product_name = request.GET.get("product", "")
     quantity = request.GET.get("qty", "")

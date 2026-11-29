@@ -19,7 +19,6 @@ urlpatterns = [
     path("reviews/<int:review_id>/vote/", review_views.vote_review, name="review_vote"),
     path("reviews/<int:review_id>/report/", review_views.report_review_view, name="review_report"),
     path("gallery/", views.gallery, name="gallery"),
-    path("event-solutions/", views.event_solutions, name="event_solutions"),
     path("account/settings/", views.account_settings, name="account_settings"),
     path("account/notifications/", views.account_notifications, name="account_notifications"),
     path("wishlist/", views.wishlist, name="wishlist"),

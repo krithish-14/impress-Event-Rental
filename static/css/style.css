@@ -767,6 +767,17 @@ footer .main-logo2 {
   color: var(--gold);
 }
 
+.footer-dev-link {
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.footer-dev-link:hover,
+.footer-dev-link:focus {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
 .footer-links {
   display: flex;
   gap: 25px;

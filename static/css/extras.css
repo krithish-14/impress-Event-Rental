@@ -2042,17 +2042,29 @@ body.reel-modal-open {
   }
 
   .home-banner {
-    padding: var(--home-inset-top) var(--home-inset-x) 0;
+    /* Full-bleed on small screens so the full 1920×640 art stays readable */
+    padding: var(--home-inset-top) 0 0;
   }
 
   .home-banner-viewport {
-    aspect-ratio: 16 / 10;
-    min-height: 220px;
+    /* Match hero art ratio — taller frames + cover were cropping left/right text */
+    aspect-ratio: 1920 / 640;
+    min-height: 0;
+    background: #f3ebe0;
+  }
+
+  .home-banner-slide img {
+    object-fit: contain;
+    object-position: center center;
   }
 
   .home-banner-nav {
-    width: 34px;
-    height: 34px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.72);
   }
 
   .home-banner-prev {
@@ -2061,6 +2073,10 @@ body.reel-modal-open {
 
   .home-banner-next {
     right: 8px;
+  }
+
+  .home-banner-dots {
+    bottom: 8px;
   }
 
   .home-reels {

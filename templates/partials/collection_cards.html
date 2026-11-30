@@ -22,7 +22,7 @@
       <i class="fa-regular fa-heart"></i>
     </button>
     <a href="{{ product.get_absolute_url }}" class="uc-card-media product-card-media">
-      <img src="{{ product.photo_url }}" alt="{{ product.name }}" loading="lazy" />
+      <img src="{{ product.photo_url }}?v=6" alt="{{ product.name }}" loading="lazy" />
     </a>
     <span class="uc-card-index" aria-hidden="true">
       {% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}

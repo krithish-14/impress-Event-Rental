@@ -28,11 +28,10 @@
 
         <form class="gallery-filter-form" method="get" action="{% url 'gallery' %}" id="galleryFilterForm">
           <div class="gallery-filter-group">
-            <p class="gallery-filter-label">Brand</p>
-            <div class="gallery-brand-options" role="radiogroup" aria-label="Brand">
+            <div class="gallery-brand-options" role="radiogroup" aria-label="Products">
               <label class="gallery-brand-option{% if not active_brand %} is-active{% endif %}">
                 <input type="radio" name="brand" value="" {% if not active_brand %}checked{% endif %} />
-                <span>All brands</span>
+                <span>All products</span>
               </label>
               {% for brand in gallery_brands %}
               <label class="gallery-brand-option{% if active_brand and active_brand.slug == brand.slug %} is-active{% endif %}">

@@ -14,6 +14,15 @@
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',
   };
 
+  var LABELS = {
+    delete_selected: "Delete selected",
+    mark_read: "Mark as read",
+    mark_unread: "Mark as unread",
+    mark_rented: "Mark as rented",
+    mark_available: "Mark as available",
+    accept_quotes: "Accept quotes",
+  };
+
   var FALLBACK =
     '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0-6v2a8 8 0 0 0 0 16v2c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>';
 
@@ -42,8 +51,13 @@
       button.className = "er-icon-btn";
       if (option.value === "delete_selected") button.classList.add("is-danger");
       button.setAttribute("data-admin-action", option.value);
-      button.title = option.text.replace(/^-+$/, "").trim() || option.value;
-      button.setAttribute("aria-label", button.title);
+      var label =
+        LABELS[option.value] ||
+        option.text.replace(/^[\s\-\u2013\u2014]+|[\s\-\u2013\u2014]+$/g, "").trim() ||
+        option.value.replace(/_/g, " ");
+      button.title = label;
+      button.setAttribute("aria-label", label);
+      button.setAttribute("data-tooltip", label);
       button.innerHTML = ICONS[option.value] || FALLBACK;
       icons.appendChild(button);
     });

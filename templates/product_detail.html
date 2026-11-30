@@ -18,7 +18,7 @@
     <section class="pdp-layout">
       <div class="pdp-gallery">
         <div class="pdp-main-img" id="pdpMainImg">
-          <img src="{{ product.photo_url }}" alt="{{ product.name }}" />
+          <img src="{{ product.photo_url }}?v=6" alt="{{ product.name }}" />
         </div>
         <p class="pdp-zoom-hint">Click image to see full view</p>
         <p class="pdp-desc">{{ product.description }}</p>
@@ -130,7 +130,7 @@
     <button type="button" class="pdp-lightbox-close" id="pdpLightboxClose" aria-label="Close">
       <i class="fa-solid fa-xmark"></i>
     </button>
-    <img src="{{ product.photo_url }}" alt="{{ product.name }}" />
+    <img src="{{ product.photo_url }}?v=6" alt="{{ product.name }}" />
   </div>
 </div>
 {% endblock %}
@@ -140,7 +140,7 @@
   window.EVENT_RENTAL_PDP = {
     slug: "{{ product.slug|escapejs }}",
     name: "{{ product.name|escapejs }}",
-    image: "{{ product.photo_url|escapejs }}",
+    image: "{{ product.photo_url|escapejs }}?v=6",
     url: "{{ product.get_absolute_url|escapejs }}",
     category: "{{ product.category.nav_label|escapejs }}",
     whatsapp: "{{ site_whatsapp }}",

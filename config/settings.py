@@ -167,6 +167,8 @@ SITE_LOCATIONS = [
             "Chennai, Tamil Nadu 600096",
         ],
         "map_url": "https://maps.app.goo.gl/4iDFehky3LVfgLAj8",
+        "lat": 12.9583681,
+        "lng": 80.2477933,
     },
     {
         "name": "Impress Signature Seating",
@@ -176,14 +178,15 @@ SITE_LOCATIONS = [
             "Kannathur Reddy Kuppam, Chennai, Tamil Nadu 603112",
         ],
         "map_url": "https://maps.app.goo.gl/CjLyXTKX1NgrQgUt9",
+        "lat": 12.8570903,
+        "lng": 80.243592,
     },
 ]
 SITE_MAP_EMBED = (
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.195587118873"
-    "!2d80.24812969999999!3d12.959332999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768"
-    "!4f13.1!3m3!1m2!1s0x3a525d112e919141%3A0x4fe2e097091736a2!2sImpress%20Decors"
-    "!5e0!3m2!1sen!2sin!4v1781339507632!5m2!1sen!2sin"
+    "https://www.google.com/maps?q=Impress+Decors@12.9583681,80.2477933&z=15&output=embed"
 )
+# Maps JavaScript API key (Browser key). Required for the dual-pin Contact map.
+GOOGLE_MAPS_API_KEY = os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
 SITE_TAGLINE_LONG = (
     "Your one-stop destination for event rental solutions. From furniture and seating "
     "to tents, stages, lighting and cooling equipment, we bring together the essentials "

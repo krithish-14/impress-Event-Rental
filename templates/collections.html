@@ -29,11 +29,10 @@
 
         <form class="chub-filter-form" method="get" action="{% url 'collections' %}" id="chubFilterForm">
           <div class="chub-filter-group">
-            <p class="chub-filter-label">Brand</p>
-            <div class="chub-brand-list" role="radiogroup" aria-label="Brand">
+            <div class="chub-brand-list" role="radiogroup" aria-label="Products">
               <label class="chub-brand-option{% if not active_brand %} is-active{% endif %}">
                 <input type="radio" name="brand" value="" {% if not active_brand %}checked{% endif %} />
-                <span>All brands</span>
+                <span>All products</span>
               </label>
               {% for brand in hub_brands %}
               <label class="chub-brand-option{% if active_brand and active_brand.slug == brand.slug %} is-active{% endif %}">

@@ -18,6 +18,8 @@ services:
         fromDatabase:
           name: impress-event-rental-db
           property: connectionString
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
 
 databases:
   - name: impress-event-rental-db

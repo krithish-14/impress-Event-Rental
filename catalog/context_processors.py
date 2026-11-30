@@ -35,6 +35,7 @@ def site_info(request):
         "site_footer_address_lines": settings.SITE_FOOTER_ADDRESS_LINES,
         "site_locations": getattr(settings, "SITE_LOCATIONS", []),
         "site_map_embed": settings.SITE_MAP_EMBED,
+        "google_maps_api_key": getattr(settings, "GOOGLE_MAPS_API_KEY", ""),
         "primary_brand": primary_brand,
         "nav_brands": nav_brands,
         "nav_categories": nav_categories,

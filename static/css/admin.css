@@ -1086,6 +1086,7 @@ input[type="submit"].default,
 }
 
 .er-icon-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1097,6 +1098,56 @@ input[type="submit"].default,
   background: var(--er-icon-bg);
   color: var(--er-icon-fg);
   cursor: pointer;
+}
+
+.er-icon-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  z-index: 50;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.er-icon-btn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #1a1a1a;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  z-index: 50;
+}
+
+.er-icon-btn:hover::after,
+.er-icon-btn:focus::after,
+.er-icon-btn:hover::before,
+.er-icon-btn:focus::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+.er-icon-btn:hover::after,
+.er-icon-btn:focus::after {
+  transform: translateX(-50%) translateY(0);
 }
 
 .er-icon-btn:hover,

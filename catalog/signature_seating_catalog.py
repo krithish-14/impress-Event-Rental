@@ -4,9 +4,13 @@ SIGNATURE_SEATING_BRAND = {
     "slug": "impress-signature-seating",
     "name": "Impress Signature Seating",
     "short_name": "Signature Seating",
-    "tagline": "Explore a dedicated seating range for stage arrangements, guest areas and lounge settings.",
+    "tagline": (
+        "Bring character to your event with seating that stands out. Explore our collection of "
+        "distinctive sofas, diwans and chairs, available for rent across a variety of occasions."
+    ),
     "description": (
-        "Explore a dedicated seating range for stage arrangements, guest areas and lounge settings."
+        "Bring character to your event with seating that stands out. Explore our collection of "
+        "distinctive sofas, diwans and chairs, available for rent across a variety of occasions."
     ),
     "logo_url": "/static/images/brands/signature-seating.png",
     "is_active": True,

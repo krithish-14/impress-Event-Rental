@@ -53,15 +53,14 @@ def _login_method(request):
     return "email" if method == "email" else "phone"
 
 
-def _auth_page(request, *, auth_mode="login", error="", phone="", email="", form=None, next_url=None):
+def _auth_page(request, *, auth_mode="login", error="", identifier="", form=None, next_url=None):
     return render(
         request,
         "auth/login.html",
         {
             "auth_mode": "signup" if auth_mode == "signup" else "login",
             "error": error,
-            "phone": phone,
-            "email": email,
+            "identifier": identifier,
             "form": form or {"name": "", "phone": "", "email": ""},
             "next_url": next_url if next_url is not None else _safe_next(request),
         },
@@ -73,18 +72,25 @@ def login_view(request):
         return redirect(_safe_next(request) or "home")
 
     error = ""
-    phone = ""
-    email = ""
+    identifier = ""
     next_url = _safe_next(request)
     auth_mode = "signup" if (request.GET.get("mode") or "").strip().lower() == "signup" else "login"
     if request.method == "POST":
         auth_mode = "login"
         password = request.POST.get("password") or ""
-        email = _normalize_email(request.POST.get("email") or "")
-        phone = (request.POST.get("phone") or "").strip()
+        identifier = (
+            request.POST.get("identifier")
+            or request.POST.get("email")
+            or request.POST.get("phone")
+            or ""
+        ).strip()
         if not password:
             error = "Enter your password."
-        elif email:
+        elif not identifier:
+            error = "Enter your email or mobile number."
+        elif "@" in identifier:
+            email = _normalize_email(identifier)
+            identifier = email
             if not _valid_email(email):
                 error = "Enter a valid email address."
             else:
@@ -95,13 +101,13 @@ def login_view(request):
                     login(request, user)
                     return redirect(next_url or "home")
         else:
-            normalized = normalize_phone(phone)
+            normalized = normalize_phone(identifier)
             if not normalized:
-                error = "Enter a valid 10-digit mobile number or email address."
+                error = "Enter a valid email or 10-digit mobile number."
             else:
                 user = authenticate(request, username=normalized, password=password)
                 if user is None:
-                    error = "That phone number and password do not match."
+                    error = "That mobile number and password do not match."
                 else:
                     login(request, user)
                     return redirect(next_url or "home")
@@ -110,8 +116,7 @@ def login_view(request):
         request,
         auth_mode=auth_mode,
         error=error,
-        phone=phone,
-        email=email,
+        identifier=identifier,
         next_url=next_url,
     )
 

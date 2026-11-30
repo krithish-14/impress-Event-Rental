@@ -31,12 +31,17 @@
         {% csrf_token %}
         {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}" />{% endif %}
         <div class="form-group">
-          <label for="login_phone">Mobile number</label>
-          <input type="tel" id="login_phone" name="phone" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="10-digit mobile number" value="{{ phone }}" />
-        </div>
-        <div class="form-group">
-          <label for="login_email">Email address</label>
-          <input type="email" id="login_email" name="email" autocomplete="email" placeholder="Enter your email address" value="{{ email }}" />
+          <label for="login_identifier">Email or mobile number</label>
+          <input
+            type="text"
+            id="login_identifier"
+            name="identifier"
+            required
+            autocomplete="username"
+            inputmode="email"
+            placeholder="Email or 10-digit mobile number"
+            value="{{ identifier }}"
+          />
         </div>
         <div class="form-group">
           <label for="login_password">Password</label>

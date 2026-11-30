@@ -237,22 +237,10 @@ def product_detail(request, slug):
         slug=slug,
         is_active=True,
     )
-    related_limit = 8 if product.category.brand and product.category.brand.slug == "impress-signature-seating" else 4
     related = (
         Product.objects.filter(category=product.category, is_active=True)
-        .exclude(pk=product.pk)[:related_limit]
+        .exclude(pk=product.pk)[:4]
     )
-    variant_key = product.name.split("(")[0].strip()
-    # Prefer a meaningful stem so colour / size variants group together.
-    for token in (" Sofa", " Diwan", " Chair", " Chairs"):
-        if token in variant_key:
-            variant_key = variant_key[: variant_key.index(token) + len(token)].strip()
-            break
-    variants = Product.objects.filter(
-        category=product.category,
-        is_active=True,
-        name__icontains=variant_key[:24],
-    )[:8]
     # Quote flow: allow customers to request any quantity (not limited by display stock).
     max_qty = 9999
     sort_key = request.GET.get("review_sort") or "newest"
@@ -273,7 +261,6 @@ def product_detail(request, slug):
         {
             "product": product,
             "related": related,
-            "variants": variants if variants.count() > 1 else [],
             "max_qty": max_qty,
             "review_summary": summary,
             "review_page": reviews,

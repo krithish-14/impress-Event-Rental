@@ -387,6 +387,7 @@
 .pdp-related-ss .pdp-related-card {
   background: #f9f8f5;
   border-color: #e8e2d8;
+  min-width: 0;
 }
 
 .pdp-related-ss .pdp-related-card img {
@@ -395,6 +396,10 @@
     radial-gradient(ellipse at 50% 80%, rgba(0, 0, 0, 0.04), transparent 60%),
     #f9f8f5;
   padding: 14px;
+}
+
+.pdp-related-ss .pdp-related-card h3 {
+  overflow-wrap: anywhere;
 }
 
 .pdp-lightbox {
@@ -446,8 +451,14 @@ a.product-card {
   }
 
   .pdp-services,
-  .pdp-related-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .pdp-related-grid,
+  .pdp-related-ss .pdp-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pdp-related-ss .pdp-related-card img {
+    height: 160px;
+    padding: 10px;
   }
 }
 
@@ -459,6 +470,19 @@ a.product-card {
   .pdp-specs,
   .pdp-related-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pdp-related-ss .pdp-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pdp-related-ss .pdp-related-card img {
+    height: 140px;
+  }
+
+  .pdp-related-ss .pdp-related-card h3 {
+    font-size: 0.8rem;
+    padding: 8px 10px 12px;
   }
 
   .pdp-services {

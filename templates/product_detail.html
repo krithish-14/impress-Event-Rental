@@ -28,15 +28,6 @@
           <div class="pdp-service"><i class="fa-solid fa-shield-halved"></i> Premium quality</div>
           <div class="pdp-service"><i class="fa-solid fa-headset"></i> Quote support</div>
         </div>
-        {% if variants %}
-        <div class="pdp-thumbs">
-          {% for item in variants %}
-          <a href="{{ item.get_absolute_url }}" class="pdp-thumb{% if item.slug == product.slug %} is-active{% endif %}" title="{{ item.name }}">
-            <img src="{{ item.photo_url }}" alt="{{ item.name }}" />
-          </a>
-          {% endfor %}
-        </div>
-        {% endif %}
       </div>
 
       <div class="pdp-info">

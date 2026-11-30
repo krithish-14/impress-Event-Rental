@@ -668,8 +668,10 @@ footer {
 footer .main-logo2 {
   display: block;
   width: auto;
-  height: 110px;
+  height: auto;
+  max-height: 150px;
   max-width: 280px;
+  object-fit: contain;
   background: transparent !important;
   padding: 0 !important;
   border: 0 !important;

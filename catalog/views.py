@@ -104,6 +104,9 @@ def home(request):
 
 def brand_page(request, slug):
     brand = get_object_or_404(Brand, slug=slug, is_active=True)
+    # Signature Seating storefront page removed — send users to the product listing.
+    if brand.slug == "impress-signature-seating":
+        return redirect(f"{reverse('collections')}?{urlencode({'brand': brand.slug})}")
     categories = brand.categories.prefetch_related(
         Prefetch(
             "products",
@@ -112,14 +115,9 @@ def brand_page(request, slug):
             ),
         )
     )
-    template = (
-        "signature_seating.html"
-        if brand.slug == "impress-signature-seating"
-        else "brand.html"
-    )
     return render(
         request,
-        template,
+        "brand.html",
         {
             "brand": brand,
             "categories": categories,
@@ -379,14 +377,14 @@ def gallery(request):
         if active_collection and active_brand:
             shop_url = f"{reverse('collections')}?{urlencode({'brand': active_brand.slug, 'product': active_collection.slug})}"
         elif active_brand:
-            shop_url = reverse("brand", args=[active_brand.slug])
+            shop_url = f"{reverse('collections')}?{urlencode({'brand': active_brand.slug})}"
         return JsonResponse(
             {
                 "html": render_to_string("partials/gallery_results.html", context, request=request),
                 "heading": heading,
                 "count_label": context["count_label"],
                 "shop_url": shop_url,
-                "shop_label": "Shop collection" if active_collection else ("View brand" if active_brand else ""),
+                "shop_label": "Shop collection" if active_collection else ("Shop products" if active_brand else ""),
             }
         )
 

@@ -76,6 +76,8 @@ class Brand(models.Model):
             )
 
     def get_absolute_url(self):
+        if self.slug == "impress-signature-seating":
+            return f"{reverse('collections')}?brand={self.slug}"
         return reverse("brand", args=[self.slug])
 
 

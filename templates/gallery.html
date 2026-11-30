@@ -79,7 +79,7 @@
           </div>
           <div class="gallery-toolbar-actions">
             <a
-              href="{% if active_collection and active_brand %}{% url 'collections' %}?brand={{ active_brand.slug }}&product={{ active_collection.slug }}{% elif active_brand %}{% url 'brand' active_brand.slug %}{% else %}#{% endif %}"
+              href="{% if active_collection and active_brand %}{% url 'collections' %}?brand={{ active_brand.slug }}&product={{ active_collection.slug }}{% elif active_brand %}{% url 'collections' %}?brand={{ active_brand.slug }}{% else %}#{% endif %}"
               class="gallery-shop-link"
               id="galleryShopLink"
               {% if not active_brand %}hidden{% endif %}

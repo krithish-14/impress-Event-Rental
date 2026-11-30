@@ -16,8 +16,11 @@
     }
 
     listEl.innerHTML = items.map(function (item) {
+      var isSs =
+        item.brand === "impress-signature-seating" ||
+        String(item.image || "").indexOf("signature-seating") !== -1;
       return (
-        '<article class="bag-item" data-slug="' + item.slug + '">' +
+        '<article class="bag-item' + (isSs ? " is-ss" : "") + '" data-slug="' + item.slug + '">' +
           '<a class="bag-thumb" href="' + item.url + '"><img src="' + item.image + '" alt="' + item.name + '"></a>' +
           '<div class="bag-info">' +
             '<p class="bag-cat">' + (item.category || "") + "</p>" +
@@ -41,7 +44,17 @@
     if (cartBtn) {
       var slug = cartBtn.getAttribute("data-cart");
       var item = store.wishlist().find(function (entry) { return entry.slug === slug; });
-      if (item) store.addToCart({ slug: item.slug, name: item.name, image: item.image, url: item.url, category: item.category, qty: 1 });
+      if (item) {
+        store.addToCart({
+          slug: item.slug,
+          name: item.name,
+          image: item.image,
+          url: item.url,
+          category: item.category,
+          brand: item.brand || "",
+          qty: 1,
+        });
+      }
     }
   });
 

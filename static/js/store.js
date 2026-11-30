@@ -48,6 +48,7 @@
         image: item.image,
         url: item.url,
         category: item.category || "",
+        brand: item.brand || "",
         qty: qty,
       });
     }
@@ -86,6 +87,7 @@
         image: item.image,
         url: item.url,
         category: item.category || "",
+        brand: item.brand || "",
       });
     }
     write(WISH_KEY, items);

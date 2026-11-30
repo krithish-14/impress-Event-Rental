@@ -220,8 +220,13 @@
     showDefaultEmpty();
     listEl.innerHTML = items
       .map(function (item) {
+        var isSs =
+          item.brand === "impress-signature-seating" ||
+          String(item.image || "").indexOf("signature-seating") !== -1;
         return (
-          '<article class="bag-item" data-slug="' +
+          '<article class="bag-item' +
+          (isSs ? " is-ss" : "") +
+          '" data-slug="' +
           item.slug +
           '">' +
           '<a class="bag-thumb" href="' +
@@ -263,6 +268,13 @@
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (!quoteBtn) {
+        var loginLink = form.querySelector(".pdp-review-submit");
+        if (loginLink && loginLink.href) {
+          window.location.href = loginLink.href;
+        }
+        return;
+      }
       submitQuote("website").then(function (result) {
         if (!result) return;
         finishSuccess(

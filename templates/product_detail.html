@@ -143,9 +143,10 @@
     image: "{{ product.photo_url|escapejs }}?v=6",
     url: "{{ product.get_absolute_url|escapejs }}",
     category: "{{ product.category.nav_label|escapejs }}",
+    brand: "{{ product.category.brand.slug|escapejs }}",
     whatsapp: "{{ site_whatsapp }}",
     contactUrl: "{% url 'contact' %}"
   };
 </script>
-<script src="{% static 'js/product.js' %}?v=12"></script>
+<script src="{% static 'js/product.js' %}?v=13"></script>
 {% endblock %}

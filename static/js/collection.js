@@ -13,6 +13,7 @@
       image: card.getAttribute("data-image"),
       url: card.getAttribute("data-url"),
       category: card.getAttribute("data-category") || "",
+      brand: card.getAttribute("data-brand") || "",
       qty: qty,
     };
   }

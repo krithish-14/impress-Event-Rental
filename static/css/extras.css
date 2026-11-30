@@ -884,6 +884,11 @@ button.header-icon,
   border-radius: 8px;
 }
 
+.bag-item.is-ss .bag-thumb img {
+  object-fit: contain;
+  background: #f7f4ee;
+}
+
 .bag-cat {
   font-size: 12px;
   letter-spacing: 1px;
@@ -1032,6 +1037,13 @@ button.header-icon,
   flex: 1 1 220px;
   border: 0;
   cursor: pointer;
+}
+
+.cart-quote-actions .pdp-review-submit {
+  flex: 1 1 100%;
+  width: 100%;
+  margin-top: 0;
+  text-align: center;
 }
 
 .cart-quote-status {
@@ -2980,6 +2992,12 @@ body.reel-modal-open {
 .amoga-submit:disabled {
   opacity: 0.7;
   cursor: wait;
+}
+
+.amoga-login-cta {
+  width: 100%;
+  margin-top: 0.95rem;
+  box-sizing: border-box;
 }
 
 @keyframes amogaFadeUp {

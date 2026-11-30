@@ -46,6 +46,7 @@
       image: cfg.image,
       url: cfg.url,
       category: cfg.category,
+      brand: cfg.brand || "",
       qty: currentQty(),
     };
   }

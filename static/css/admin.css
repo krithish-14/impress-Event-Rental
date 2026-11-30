@@ -691,7 +691,8 @@ body.dashboard .object-tools {
   color: var(--button-fg) !important;
 }
 
-.er-accept-btn {
+.er-accept-btn,
+.er-complete-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -709,12 +710,15 @@ body.dashboard .object-tools {
 }
 
 .er-accept-btn:hover,
-.er-accept-btn:focus {
+.er-accept-btn:focus,
+.er-complete-btn:hover,
+.er-complete-btn:focus {
   background: var(--button-hover-bg);
   color: var(--button-fg) !important;
 }
 
-.er-accept-btn:disabled {
+.er-accept-btn:disabled,
+.er-complete-btn:disabled {
   opacity: 0.55;
   cursor: wait;
 }
@@ -1365,7 +1369,8 @@ fieldset .description {
 #changelist-filter {
   flex: 0 0 280px !important;
   width: 280px;
-  margin: 0 0 0 24px !important;
+  order: -1;
+  margin: 0 24px 0 0 !important;
   padding: 0 0 16px;
   background: var(--er-surface) !important;
   border: 1px solid var(--er-line) !important;

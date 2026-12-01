@@ -1332,7 +1332,7 @@ button.header-icon,
   --ss-gold-soft: #e6c478;
 }
 
-/* ─── Signature Seating luxury showcase (below collections) ─── */
+/* --- Signature Seating luxury showcase (below collections) --- */
 .ss-showcase {
   width: 100%;
   padding: 42px var(--home-inset-x) 56px;
@@ -1476,7 +1476,7 @@ button.header-icon,
 }
 
 .ss-tile-title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-title);
   font-size: clamp(1.25rem, 2vw, 1.7rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1620,7 +1620,7 @@ button.header-icon,
   }
 }
 
-/* ─── Home banner carousel (recommended image size: 1920 × 640 px) ─── */
+/* --- Home banner carousel (recommended image size: 1920 � 640 px) --- */
 .home-banner {
   width: 100%;
   background: #fff;
@@ -1732,7 +1732,7 @@ button.header-icon,
   opacity: 1;
 }
 
-/* ─── Home Instagram reels strip ─── */
+/* --- Home Instagram reels strip --- */
 .home-reels {
   width: 100%;
   background: #fff;
@@ -1751,7 +1751,7 @@ button.header-icon,
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.22em;
@@ -1761,7 +1761,7 @@ button.header-icon,
 
 .home-reels-head h2 {
   margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-title);
   font-size: clamp(1.9rem, 3.4vw, 2.6rem);
   font-weight: 600;
   color: #0d4a3e;
@@ -1779,7 +1779,7 @@ button.header-icon,
 .home-reels-desc {
   margin: 0 auto;
   max-width: 46ch;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-weight: 300;
   font-size: 0.98rem;
   line-height: 1.6;
@@ -1799,7 +1799,7 @@ button.header-icon,
   background: #0d4a3e;
   color: #fff;
   text-decoration: none;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -2105,12 +2105,12 @@ body.reel-modal-open {
   }
 
   .home-banner {
-    /* Full-bleed on small screens so the full 1920×640 art stays readable */
+    /* Full-bleed on small screens so the full 1920�640 art stays readable */
     padding: var(--home-inset-top) 0 0;
   }
 
   .home-banner-viewport {
-    /* Match hero art ratio — taller frames + cover were cropping left/right text */
+    /* Match hero art ratio � taller frames + cover were cropping left/right text */
     aspect-ratio: 1920 / 640;
     min-height: 0;
     background: #f3ebe0;
@@ -2157,7 +2157,7 @@ body.reel-modal-open {
     height: 32px;
   }
 
-  /* Exactly 3 reel cards visible — compact under a dominant banner */
+  /* Exactly 3 reel cards visible � compact under a dominant banner */
   .home-reel-card {
     flex: 0 0 calc((100% - 12px) / 3);
     width: calc((100% - 12px) / 3);
@@ -2218,7 +2218,7 @@ body.reel-modal-open {
   }
 }
 
-/* —— Home Google-style reviews —— */
+/* �� Home Google-style reviews �� */
 .home-reviews {
   width: 100%;
   padding: 3rem var(--home-inset-x) 3.5rem;
@@ -2259,7 +2259,7 @@ body.reel-modal-open {
 }
 
 .home-reviews-score strong {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-title);
   font-size: 2.4rem;
   font-weight: 600;
   line-height: 1;
@@ -2274,7 +2274,7 @@ body.reel-modal-open {
 }
 
 .home-reviews-score span {
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   color: rgba(21, 32, 28, 0.62);
 }
@@ -2287,7 +2287,7 @@ body.reel-modal-open {
   background: #0d4a3e;
   color: #f7f4ee;
   text-decoration: none;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -2398,14 +2398,14 @@ body.reel-modal-open {
   place-items: center;
   background: #0d4a3e;
   color: #f3e7d2;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-title);
   font-size: 1.15rem;
   font-weight: 600;
 }
 
 .home-review-top h3 {
   margin: 0;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
   color: #15201c;
@@ -2413,7 +2413,7 @@ body.reel-modal-open {
 
 .home-review-meta {
   margin: 0.15rem 0 0;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.75rem;
   color: rgba(21, 32, 28, 0.55);
 }
@@ -2421,7 +2421,7 @@ body.reel-modal-open {
 .home-review-card > p {
   margin: 0;
   flex: 1;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-title);
   font-size: 1.05rem;
   line-height: 1.55;
   color: #3d3428;
@@ -2434,7 +2434,7 @@ body.reel-modal-open {
 .home-review-link {
   margin-top: 0.9rem;
   align-self: flex-start;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -2483,7 +2483,7 @@ body.reel-modal-open {
   }
 }
 
-/* —— Amoga Decor home banner (artwork: 1920 × 465 px) —— */
+/* �� Amoga Decor home banner (artwork: 1920 � 465 px) �� */
 .amoga-home-banner {
   --amoga-gold: #c4a574;
   --amoga-mist: #f3efe6;
@@ -2560,7 +2560,7 @@ body.reel-modal-open {
 
 .amoga-home-banner-brand {
   margin: 0;
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-family: var(--font-title);
   font-size: clamp(0.62rem, 1vw, 0.78rem);
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -2570,7 +2570,7 @@ body.reel-modal-open {
 
 .amoga-home-banner-copy h2 {
   margin: 0;
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-family: var(--font-title);
   font-weight: 600;
   font-size: clamp(1.25rem, 2.35vw, 2.2rem);
   line-height: 1.12;
@@ -2581,7 +2581,7 @@ body.reel-modal-open {
 
 .amoga-home-banner-sub {
   margin: 0.1rem 0 0.35rem;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-weight: 300;
   font-size: clamp(0.78rem, 1.15vw, 0.95rem);
   line-height: 1.45;
@@ -2598,7 +2598,7 @@ body.reel-modal-open {
   padding: 0.55rem 0.95rem;
   border: 1px solid rgba(196, 165, 116, 0.6);
   color: var(--amoga-gold);
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(0.65rem, 0.95vw, 0.74rem);
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -2661,7 +2661,7 @@ body.reel-modal-open {
   }
 }
 
-/* —— Amoga Decor enquiry page —— */
+/* �� Amoga Decor enquiry page �� */
 .amoga-page {
   --amoga-ink: #15201c;
   --amoga-panel: #f7f4ee;
@@ -2745,7 +2745,7 @@ body.reel-modal-open {
 
 .amoga-hero-eyebrow {
   margin: 0;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.68rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -2755,7 +2755,7 @@ body.reel-modal-open {
 
 .amoga-hero-inner h1 {
   margin: 0;
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-family: var(--font-title);
   font-weight: 600;
   font-size: clamp(1.65rem, 3.2vw, 2.45rem);
   line-height: 1.12;
@@ -2767,7 +2767,7 @@ body.reel-modal-open {
 .amoga-hero-lead {
   margin: 0;
   max-width: 68ch;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-weight: 300;
   font-size: 0.92rem;
   line-height: 1.5;
@@ -2798,7 +2798,7 @@ body.reel-modal-open {
 
 .amoga-aside-label {
   margin: 0 0 0.45rem;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.65rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -2807,7 +2807,7 @@ body.reel-modal-open {
 
 .amoga-aside h2 {
   margin: 0 0 0.65rem;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-title);
   font-weight: 600;
   font-size: clamp(1.2rem, 2vw, 1.45rem);
   line-height: 1.2;
@@ -2816,7 +2816,7 @@ body.reel-modal-open {
 
 .amoga-aside > p {
   margin: 0 0 0.85rem;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-body);
   font-weight: 300;
   font-size: 0.88rem;
   line-height: 1.5;
@@ -2832,7 +2832,7 @@ body.reel-modal-open {
 .amoga-aside-list li {
   position: relative;
   padding: 0.4rem 0 0.4rem 1.05rem;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.82rem;
   color: rgba(247, 244, 238, 0.88);
   border-bottom: 1px solid rgba(243, 239, 230, 0.1);
@@ -2861,7 +2861,7 @@ body.reel-modal-open {
   gap: 0.55rem;
   color: var(--amoga-gold);
   text-decoration: none;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   transition: color 0.2s ease;
 }
@@ -2886,7 +2886,7 @@ body.reel-modal-open {
 
 .amoga-form-head h2 {
   margin: 0 0 0.3rem;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-title);
   font-weight: 600;
   font-size: 1.55rem;
   color: var(--amoga-ink);
@@ -2894,7 +2894,7 @@ body.reel-modal-open {
 
 .amoga-form-head p {
   margin: 0;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-body);
   font-weight: 300;
   font-size: 0.92rem;
   color: rgba(21, 32, 28, 0.65);
@@ -2917,7 +2917,7 @@ body.reel-modal-open {
 .amoga-form label {
   display: block;
   margin-bottom: 0.4rem;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -2940,7 +2940,7 @@ body.reel-modal-open {
   border: 1px solid rgba(21, 32, 28, 0.14);
   background: #fffefb;
   color: var(--amoga-ink);
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   padding: 0.7rem 0.85rem;
   border-radius: 0;
@@ -2978,7 +2978,7 @@ body.reel-modal-open {
 .amoga-form .error-msg {
   display: none;
   margin-top: 0.35rem;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   color: #b42318;
 }
@@ -2986,7 +2986,7 @@ body.reel-modal-open {
 .amoga-form-panel .alert {
   margin-bottom: 1rem;
   padding: 0.85rem 1rem;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
 }
 
@@ -2999,7 +2999,7 @@ body.reel-modal-open {
   border: none;
   background: var(--amoga-ink);
   color: #f7f4ee;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.16em;

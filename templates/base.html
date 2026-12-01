@@ -9,13 +9,13 @@
   <link rel="apple-touch-icon" href="{% static 'images/favicon.png' %}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=30" />
-  <link rel="stylesheet" href="{% static 'css/gallery.css' %}?v=7" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=35" />
+  <link rel="stylesheet" href="{% static 'css/gallery.css' %}?v=8" />
   <link rel="stylesheet" href="{% static 'css/contact.css' %}?v=6" />
   <link rel="stylesheet" href="{% static 'css/product-detail.css' %}?v=16" />
-  <link rel="stylesheet" href="{% static 'css/extras.css' %}?v=61" />
+  <link rel="stylesheet" href="{% static 'css/extras.css' %}?v=62" />
   <link rel="stylesheet" href="{% static 'css/auth.css' %}?v=10" />
   {% block extra_head %}{% endblock %}
 </head>
@@ -237,48 +237,53 @@
           <div class="logo-area2">
             <img src="{% static 'images/impress-event-rental-footer-white.png' %}?v=1" alt="{{ site_name }}" class="main-logo2" />
           </div>
+          <p class="footer-tagline">{{ site_tagline_long }}</p>
         </div>
-        <div class="footer-main">
-          <div class="footer-side footer-side-left reveal">
-            <div class="footer-col footer-col-phone">
-              <div class="footer-heading">Contact Us</div>
-              <div class="footer-info-row">
-                <div class="footer-info-icon"><i class="fa-solid fa-phone"></i></div>
-                <div class="footer-info-text footer-phone-text"><a href="tel:{{ site_phone_tel }}">{{ site_phone }}</a></div>
+        <div class="footer-cluster-left">
+          <div class="footer-col footer-col-contact reveal">
+            <div class="footer-heading">Contact Us</div>
+            <div class="footer-info-row footer-contact-row">
+              <div class="footer-info-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
+              <div class="footer-info-text footer-phone-text">
+                <a href="tel:{{ site_phone_tel }}">{{ site_phone }}</a>
               </div>
             </div>
-            <div class="footer-col footer-col-links">
-              <div class="footer-heading">Quick Links</div>
-              <div class="footer-quick-links">
-                <ul>
-                  <li><a href="{% url 'home' %}">Home</a></li>
-                  <li><a href="{% url 'collections' %}">Collections</a></li>
-                  <li><a href="{% url 'gallery' %}">Gallery</a></li>
-                  <li><a href="{% url 'amoga_decor' %}">Decor Enquiry</a></li>
-                  <li><a href="{% url 'contact' %}">Contact Us</a></li>
-                </ul>
+            <div class="footer-info-row footer-contact-row">
+              <div class="footer-info-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+              <div class="footer-info-text">
+                <a href="mailto:{{ site_email }}">{{ site_email }}</a>
               </div>
             </div>
           </div>
-          <div class="footer-side footer-side-right reveal">
-            <div class="footer-col footer-col-locations">
-              <div class="footer-heading">Our Locations</div>
-              {% for loc in site_locations %}
-              <div class="footer-info-row footer-location-row">
-                <div class="footer-info-icon"><i class="fa-solid fa-location-dot"></i></div>
-                <div class="footer-info-text">
-                  <strong>{{ loc.name }}</strong><br />
-                  {% for line in loc.lines %}
-                    {{ line }}{% if not forloop.last %}<br />{% endif %}
-                  {% endfor %}
-                  {% if loc.map_url %}
-                  <br /><a href="{{ loc.map_url }}" target="_blank" rel="noopener noreferrer">View on map</a>
-                  {% endif %}
-                </div>
-              </div>
+          <div class="footer-col footer-col-links reveal">
+            <div class="footer-heading">Quick Links</div>
+            <div class="footer-quick-links">
+              <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'collections' %}">Collections</a></li>
+                <li><a href="{% url 'gallery' %}">Gallery</a></li>
+                <li><a href="{% url 'amoga_decor' %}">Decor Enquiry</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-col footer-col-locations reveal">
+          <div class="footer-heading">Our Locations</div>
+          {% for loc in site_locations %}
+          <div class="footer-info-row footer-location-row">
+            <div class="footer-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="footer-info-text">
+              <strong>{{ loc.name }}</strong><br />
+              {% for line in loc.lines %}
+                {{ line }}{% if not forloop.last %}<br />{% endif %}
               {% endfor %}
+              {% if loc.map_url %}
+              <br /><a href="{{ loc.map_url }}" target="_blank" rel="noopener noreferrer">View on map</a>
+              {% endif %}
             </div>
           </div>
+          {% endfor %}
         </div>
       </div>
       <div class="footer-bottom">

@@ -44,7 +44,7 @@
 
 .chub-filter-card h2 {
   margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-title);
   font-size: 1.55rem;
   font-weight: 600;
   color: var(--chub-green);
@@ -67,7 +67,7 @@
 .chub-filter-label {
   display: block;
   margin: 0 0 10px;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -89,7 +89,7 @@
   border: 1px solid rgba(13, 74, 62, 0.12);
   background: #faf8f3;
   cursor: pointer;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--chub-green);
@@ -121,7 +121,7 @@
     #fff
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%230D4A3E' d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
     no-repeat right 12px center;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   color: var(--chub-ink);
   cursor: pointer;
@@ -159,7 +159,7 @@
 
 .chub-toolbar-copy h2 {
   margin: 0 0 4px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-title);
   font-size: clamp(1.6rem, 2.4vw, 2rem);
   font-weight: 600;
   color: var(--chub-green);
@@ -167,7 +167,7 @@
 
 .chub-toolbar-copy p {
   margin: 0;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   color: rgba(21, 32, 28, 0.65);
 }
@@ -196,7 +196,7 @@
   border: 0;
   background: transparent;
   outline: none;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.92rem;
   color: var(--chub-ink);
 }
@@ -239,7 +239,7 @@
   border-radius: 999px;
   background: #fff;
   color: var(--chub-green);
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -482,7 +482,7 @@
   left: 14px;
   bottom: 12px;
   z-index: 5;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-title);
   font-size: 0.95rem;
   letter-spacing: 0.12em;
   color: rgba(13, 74, 62, 0.4);
@@ -517,7 +517,7 @@
   margin: 0;
   width: 100%;
   min-height: 2.5em;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-title);
   font-size: 1.12rem;
   font-weight: 600;
   line-height: 1.25;
@@ -555,7 +555,7 @@
 .uc-card-size {
   margin: 0;
   min-height: 1.1em;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   line-height: 1.1;
   color: rgba(243, 239, 230, 0.65);
@@ -611,7 +611,7 @@
   border-left: 1px solid rgba(13, 74, 62, 0.12);
   border-right: 1px solid rgba(13, 74, 62, 0.12);
   text-align: center;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.82rem;
   color: var(--chub-ink);
   background: transparent;
@@ -635,7 +635,7 @@
   border-radius: 6px;
   background: linear-gradient(180deg, #c9973a 0%, #b07f28 100%);
   color: var(--chub-ink);
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -676,7 +676,7 @@
   border: 1px solid rgba(243, 239, 230, 0.28);
   border-radius: 4px;
   background: transparent;
-  font-family: "Outfit", "Jost", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -710,7 +710,7 @@
   grid-column: 1 / -1;
   text-align: center;
   padding: 3rem 1rem;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-title);
   font-size: 1.25rem;
   color: #5a4a2a;
   border: 1px dashed rgba(201, 151, 58, 0.45);
@@ -744,7 +744,7 @@
     border-radius: 10px;
     background: #fff;
     color: var(--chub-green);
-    font-family: "Outfit", "Jost", sans-serif;
+    font-family: var(--font-body);
     font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
@@ -848,7 +848,7 @@
   .chub-filter-apply {
     min-height: 46px;
     border-radius: 10px;
-    font-family: "Outfit", "Jost", sans-serif;
+    font-family: var(--font-body);
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
@@ -888,7 +888,7 @@
     display: none;
   }
 
-  /* Honor chosen layout on mobile â€” do not force everything to 1 column */
+  /* Honor chosen layout on mobile — do not force everything to 1 column */
   .chub-grid.grid-cols-1 {
     grid-template-columns: 1fr;
     gap: 14px;

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=35" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=38" />
   <link rel="stylesheet" href="{% static 'css/gallery.css' %}?v=8" />
   <link rel="stylesheet" href="{% static 'css/contact.css' %}?v=6" />
   <link rel="stylesheet" href="{% static 'css/product-detail.css' %}?v=16" />
@@ -269,20 +269,40 @@
           </div>
         </div>
         <div class="footer-col footer-col-locations reveal">
-          <div class="footer-heading">Our Locations</div>
           {% for loc in site_locations %}
-          <div class="footer-info-row footer-location-row">
-            <div class="footer-info-icon"><i class="fa-solid fa-location-dot"></i></div>
-            <div class="footer-info-text">
-              <strong>{{ loc.name }}</strong><br />
-              {% for line in loc.lines %}
-                {{ line }}{% if not forloop.last %}<br />{% endif %}
-              {% endfor %}
-              {% if loc.map_url %}
-              <br /><a href="{{ loc.map_url }}" target="_blank" rel="noopener noreferrer">View on map</a>
-              {% endif %}
+          {% if forloop.first %}
+          <div class="footer-locations-primary">
+            <div class="footer-heading">Our Locations</div>
+            <div class="footer-info-row footer-location-row">
+              <div class="footer-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="footer-info-text">
+                <strong>{{ loc.name }}</strong><br />
+                {% for line in loc.lines %}
+                  {{ line }}{% if not forloop.last %}<br />{% endif %}
+                {% endfor %}
+                {% if loc.map_url %}
+                <br /><a href="{{ loc.map_url }}" target="_blank" rel="noopener noreferrer">View on map</a>
+                {% endif %}
+              </div>
             </div>
           </div>
+          {% else %}
+          <div class="footer-location-secondary">
+            <div class="footer-heading footer-heading-spacer" aria-hidden="true">Quick Links</div>
+            <div class="footer-info-row footer-location-row">
+              <div class="footer-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="footer-info-text">
+                <strong>{{ loc.name }}</strong><br />
+                {% for line in loc.lines %}
+                  {{ line }}{% if not forloop.last %}<br />{% endif %}
+                {% endfor %}
+                {% if loc.map_url %}
+                <br /><a href="{{ loc.map_url }}" target="_blank" rel="noopener noreferrer">View on map</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          {% endif %}
           {% endfor %}
         </div>
       </div>

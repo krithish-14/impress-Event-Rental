@@ -838,6 +838,11 @@ footer .main-logo2 {
   margin-bottom: 16px;
 }
 
+/* Only used on 2-col footer to mirror Quick Links heading height */
+.footer-heading-spacer {
+  display: none;
+}
+
 .footer-location-row strong {
   color: #fff;
   font-weight: 600;
@@ -980,26 +985,44 @@ footer .main-logo2 {
     text-align: center;
   }
 
+  /* Pair Contact?Loc1 and Quick Links?Loc2 on 2-col footer */
   .footer-cluster-left {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    grid-column: 1;
-    grid-row: 2;
-    min-width: 0;
-    order: 2;
+    display: contents;
   }
 
-  .footer-col-links,
   .footer-col-contact {
+    grid-column: 1;
+    grid-row: 2;
+    order: initial;
+  }
+
+  .footer-col-links {
+    grid-column: 1;
+    grid-row: 3;
     order: initial;
   }
 
   .footer-col-locations {
+    display: contents;
+    order: initial;
+  }
+
+  .footer-locations-primary {
     grid-column: 2;
     grid-row: 2;
     min-width: 0;
-    order: 3;
+  }
+
+  .footer-location-secondary {
+    grid-column: 2;
+    grid-row: 3;
+    min-width: 0;
+  }
+
+  .footer-heading-spacer {
+    display: block;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .logo-area2 {
@@ -1042,21 +1065,6 @@ footer .main-logo2 {
     align-items: center;
     text-align: center;
     padding: 0;
-  }
-
-  .footer-cluster-left {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    grid-column: 1;
-    grid-row: 2;
-    min-width: 0;
-  }
-
-  .footer-col-locations {
-    grid-column: 2;
-    grid-row: 2;
-    min-width: 0;
   }
 
   .footer-col {
@@ -1171,19 +1179,6 @@ footer .main-logo2 {
     grid-column: 1 / -1;
     text-align: center;
     padding: 0;
-  }
-
-  .footer-cluster-left {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .footer-col-locations {
-    grid-column: 2;
-    grid-row: 2;
   }
 
   .footer-heading {

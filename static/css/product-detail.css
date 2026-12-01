@@ -437,17 +437,93 @@ a.product-card {
 }
 
 @media (max-width: 980px) {
+  .pdp-page {
+    padding: 18px 14px 48px;
+  }
+
   .pdp-layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Image → details/actions → description (shorter details stack) */
+  .pdp-gallery {
+    display: contents;
+    position: static;
+  }
+
+  .pdp-main-img {
+    order: 1;
+    aspect-ratio: 4 / 3;
+    max-height: 280px;
+  }
+
+  .pdp-main-img img {
+    padding: 8px;
+  }
+
+  .pdp-zoom-hint {
+    order: 2;
+    margin: 0;
+    font-size: 0.72rem;
+  }
+
+  .pdp-info {
+    order: 3;
+  }
+
+  .pdp-desc {
+    order: 4;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .pdp-services {
+    order: 5;
+    margin-bottom: 0;
+    gap: 8px;
   }
 
   .pdp-card {
-    padding: 18px;
+    padding: 14px;
   }
 
-  .pdp-gallery {
-    position: static;
+  .pdp-title {
+    font-size: 1.45rem;
+    margin-bottom: 8px;
+  }
+
+  .pdp-rating {
+    margin-bottom: 10px;
+  }
+
+  .pdp-divider {
+    margin: 10px 0;
+  }
+
+  .pdp-specs {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .pdp-spec {
+    padding: 10px 12px;
+  }
+
+  .pdp-buy {
+    padding: 14px;
+  }
+
+  .pdp-btn {
+    padding: 11px 14px;
+    font-size: 0.95rem;
+  }
+
+  .pdp-reviews {
+    margin-top: 18px;
+    padding-top: 16px;
   }
 
   .pdp-services,
@@ -463,11 +539,35 @@ a.product-card {
 }
 
 @media (max-width: 560px) {
-  .pdp-title {
-    font-size: 1.4rem;
+  .pdp-page {
+    padding: 14px 10px 40px;
   }
 
-  .pdp-specs,
+  .pdp-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .pdp-breadcrumb {
+    margin-bottom: 14px;
+    font-size: 0.75rem;
+  }
+
+  .pdp-main-img {
+    aspect-ratio: 5 / 4;
+    max-height: 240px;
+    border-radius: 10px;
+  }
+
+  .pdp-title {
+    font-size: 1.28rem;
+  }
+
+  .pdp-specs {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
   .pdp-related-grid {
     grid-template-columns: 1fr;
   }
@@ -487,6 +587,15 @@ a.product-card {
 
   .pdp-services {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pdp-service {
+    font-size: 0.68rem;
+  }
+
+  .pdp-service i {
+    font-size: 1rem;
+    margin-bottom: 4px;
   }
 }
 

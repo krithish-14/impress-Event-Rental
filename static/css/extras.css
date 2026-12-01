@@ -95,14 +95,33 @@
 }
 
 @media (max-width: 768px) {
+  .ribbon {
+    padding: 4px 0;
+  }
+
   .ribbon-item {
-    padding: 0 12px;
+    padding: 0 8px;
   }
 
   .ribbon-badge {
-    width: 132px;
-    height: 92px;
-    padding: 2px 4px;
+    width: 86px;
+    height: 52px;
+    padding: 1px 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ribbon {
+    padding: 3px 0;
+  }
+
+  .ribbon-item {
+    padding: 0 6px;
+  }
+
+  .ribbon-badge {
+    width: 74px;
+    height: 44px;
   }
 }
 
@@ -749,6 +768,11 @@
   font-weight: 700;
   line-height: 16px;
   text-align: center;
+}
+
+.header-cart-icon .header-count {
+  top: -2px;
+  right: -2px;
 }
 
 .nav-menu .header-icon {
@@ -2703,9 +2727,9 @@ body.reel-modal-open {
 }
 
 .amoga-hero-mark {
-  width: clamp(72px, 10vw, 96px);
+  width: clamp(140px, 18vw, 220px);
   height: auto;
-  max-height: 96px;
+  max-height: 220px;
   object-fit: contain;
   margin: 0;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
@@ -3049,8 +3073,8 @@ body.reel-modal-open {
   }
 
   .amoga-hero-mark {
-    width: 72px;
-    max-height: 72px;
+    width: min(180px, 58vw);
+    max-height: 180px;
   }
 
   .amoga-aside,

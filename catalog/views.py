@@ -452,15 +452,6 @@ def amoga_decor(request):
 
 @require_POST
 def amoga_decor_submit(request):
-    if not request.user.is_authenticated:
-        return JsonResponse(
-            {
-                "success": False,
-                "message": "Please log in to send a decor enquiry.",
-                "login_required": True,
-            },
-            status=401,
-        )
     name = (request.POST.get("name") or "").strip()
     company_name = (request.POST.get("company_name") or "").strip()
     event_type = (request.POST.get("event_type") or "").strip()
@@ -518,15 +509,6 @@ def amoga_decor_submit(request):
 
 @require_POST
 def cart_quote_submit(request):
-    if not request.user.is_authenticated:
-        return JsonResponse(
-            {
-                "success": False,
-                "message": "Please log in to request a quote.",
-                "login_required": True,
-            },
-            status=401,
-        )
     name = (request.POST.get("name") or "").strip()
     company_name = (request.POST.get("company_name") or "").strip()
     email = (request.POST.get("email") or "").strip()

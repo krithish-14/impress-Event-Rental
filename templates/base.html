@@ -69,52 +69,6 @@
         </ul>
       </nav>
       <div class="header-actions">
-        {% if user.is_authenticated %}
-        <div class="header-account">
-          <button type="button" class="header-avatar" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
-            {% if user.customer_profile.photo %}
-            <img src="{{ user.customer_profile.photo.url }}" alt="" />
-            {% else %}
-            <i class="fa-regular fa-user"></i>
-            {% endif %}
-          </button>
-          <ul class="submenu header-account-menu" aria-label="Account menu">
-            <li>
-              <a href="{% url 'account_settings' %}">
-                <i class="fa-solid fa-gear"></i>
-                <span>Settings</span>
-              </a>
-            </li>
-            <li>
-              <a href="{% url 'account_notifications' %}">
-                <i class="fa-regular fa-bell"></i>
-                <span>Notification</span>
-              </a>
-            </li>
-            <li>
-              <a href="{% url 'wishlist' %}">
-                <i class="fa-regular fa-heart"></i>
-                <span>Wishlist</span>
-                <span class="header-count" data-count="wishlist" hidden>0</span>
-              </a>
-            </li>
-            <li>
-              <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="header-logout-btn">
-                  <i class="fa-solid fa-right-from-bracket"></i>
-                  <span>Logout</span>
-                </button>
-              </form>
-            </li>
-          </ul>
-        </div>
-        {% else %}
-        <a href="{% url 'login' %}" class="header-signin{% if url_name == 'login' or url_name == 'signup' or url_name == 'forgot_password' or url_name == 'reset_password' %} is-current{% endif %}" aria-label="Sign In">
-          <i class="fa-regular fa-user"></i>
-          <span>Sign In</span>
-        </a>
-        {% endif %}
         <a href="{% url 'wishlist' %}" class="header-icon{% if url_name == 'wishlist' %} is-current{% endif %}" aria-label="Wishlist">
           <i class="fa-regular fa-heart"></i>
           <span class="header-count" data-count="wishlist" hidden>0</span>
@@ -133,46 +87,6 @@
         <img src="{% static 'images/event-rental-logo.png' %}?v=2" alt="{{ site_name }}" />
       </a>
       <div class="mobile-header-right">
-        {% if user.is_authenticated %}
-        <div class="header-account">
-          <button type="button" class="header-avatar" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
-            {% if user.customer_profile.photo %}
-            <img src="{{ user.customer_profile.photo.url }}" alt="" />
-            {% else %}
-            <i class="fa-regular fa-user"></i>
-            {% endif %}
-          </button>
-          <ul class="submenu header-account-menu" aria-label="Account menu">
-            <li>
-              <a href="{% url 'account_settings' %}"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
-            </li>
-            <li>
-              <a href="{% url 'account_notifications' %}"><i class="fa-regular fa-bell"></i> <span>Notification</span></a>
-            </li>
-            <li>
-              <a href="{% url 'wishlist' %}">
-                <i class="fa-regular fa-heart"></i>
-                <span>Wishlist</span>
-                <span class="header-count" data-count="wishlist" hidden>0</span>
-              </a>
-            </li>
-            <li>
-              <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="header-logout-btn">
-                  <i class="fa-solid fa-right-from-bracket"></i>
-                  <span>Logout</span>
-                </button>
-              </form>
-            </li>
-          </ul>
-        </div>
-        {% else %}
-        <a href="{% url 'login' %}" class="header-signin header-signin-mobile{% if url_name == 'login' or url_name == 'signup' or url_name == 'forgot_password' or url_name == 'reset_password' %} is-current{% endif %}" aria-label="Sign In">
-          <i class="fa-regular fa-user"></i>
-          <span>Sign In</span>
-        </a>
-        {% endif %}
         <a href="{% url 'wishlist' %}" class="header-icon{% if url_name == 'wishlist' %} is-current{% endif %}" aria-label="Wishlist">
           <i class="fa-regular fa-heart"></i>
           <span class="header-count" data-count="wishlist" hidden>0</span>
@@ -206,20 +120,6 @@
         <li><a href="{% url 'gallery' %}">GALLERY</a></li>
         <li><a href="{% url 'amoga_decor' %}"{% if url_name == 'amoga_decor' %} class="active"{% endif %}>DECOR ENQUIRY</a></li>
         <li><a href="{% url 'contact' %}">CONTACT</a></li>
-        {% if user.is_authenticated %}
-        <li><a href="{% url 'account_settings' %}">SETTINGS</a></li>
-        <li><a href="{% url 'account_notifications' %}">NOTIFICATION</a></li>
-        <li>
-          <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="header-logout-btn">LOGOUT</button>
-          </form>
-        </li>
-        {% else %}
-        <li>
-          <a href="{% url 'login' %}">SIGN IN</a>
-        </li>
-        {% endif %}
       </ul>
     </div>
   </header>
@@ -324,27 +224,9 @@
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  {% if not user.is_authenticated %}
-  <div class="auth-modal" id="authModal" hidden>
-    <div class="auth-modal-backdrop" data-auth-close></div>
-    <div class="auth-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-      <button type="button" class="auth-modal-close" data-auth-close aria-label="Close">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <h2 id="authModalTitle">Please sign in</h2>
-      <p class="auth-lead">Sign in or create an account to continue.</p>
-      <div class="auth-modal-actions">
-        <a href="{% url 'login' %}" class="header-btn header-btn-signup" id="authModalLogin">Sign In</a>
-      </div>
-    </div>
-  </div>
-  {% endif %}
-
-  <script>window.EVENT_RENTAL_AUTHED = {% if user.is_authenticated %}true{% else %}false{% endif %};</script>
+  <script>window.EVENT_RENTAL_AUTHED = true;</script>
   <script src="{% static 'js/store.js' %}?v=12"></script>
   <script src="{% static 'js/main.js' %}?v=4"></script>
-  <script src="{% static 'js/auth.js' %}"></script>
-  <script src="{% static 'js/auth-modal.js' %}?v=11"></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

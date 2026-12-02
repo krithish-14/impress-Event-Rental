@@ -86,7 +86,5 @@
       <button type="submit">Report</button>
     </form>
   </div>
-  {% elif review.status == "published" and not user.is_authenticated %}
-  <p class="pdp-review-note"><a href="{% url 'login' %}?next={{ request.path }}">Log in</a> to mark a review helpful or report it.</p>
   {% endif %}
 </article>

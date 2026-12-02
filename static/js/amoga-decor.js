@@ -27,13 +27,7 @@
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (!submitBtn) {
-      var loginLink = form.querySelector(".amoga-login-cta");
-      if (loginLink && loginLink.href) {
-        window.location.href = loginLink.href;
-      }
-      return;
-    }
+    if (!submitBtn) return;
     clearErrors();
     submitBtn.disabled = true;
     var original = submitBtn.innerHTML;

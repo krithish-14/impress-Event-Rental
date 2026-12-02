@@ -112,14 +112,10 @@
             <span class="error-msg" data-for="decor_details"></span>
           </div>
         </div>
-        {% if user.is_authenticated %}
         <button type="submit" class="amoga-submit" id="amogaSubmit">
           Send Enquiry
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </button>
-        {% else %}
-        <a class="pdp-review-submit amoga-login-cta" href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in to send enquiry</a>
-        {% endif %}
       </form>
     </div>
   </div>
@@ -127,5 +123,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/amoga-decor.js' %}?v=2"></script>
+<script src="{% static 'js/amoga-decor.js' %}?v=3"></script>
 {% endblock %}

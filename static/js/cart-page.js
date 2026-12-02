@@ -268,13 +268,7 @@
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (!quoteBtn) {
-        var loginLink = form.querySelector(".pdp-review-submit");
-        if (loginLink && loginLink.href) {
-          window.location.href = loginLink.href;
-        }
-        return;
-      }
+      if (!quoteBtn) return;
       submitQuote("website").then(function (result) {
         if (!result) return;
         finishSuccess(

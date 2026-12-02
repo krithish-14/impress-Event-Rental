@@ -69,7 +69,6 @@
           <p class="cart-quote-status" id="cartQuoteStatus" hidden></p>
 
           <div class="cart-quote-actions">
-            {% if user.is_authenticated %}
             <button type="submit" class="pdp-btn pdp-btn-quote" id="cartQuoteBtn" data-source="website">
               Request Quote
             </button>
@@ -77,9 +76,6 @@
               <i class="fa-brands fa-whatsapp"></i>
               WhatsApp Enquiry
             </button>
-            {% else %}
-            <a class="pdp-review-submit" href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in to request a quote</a>
-            {% endif %}
           </div>
         </form>
       </div>
@@ -95,5 +91,5 @@
     whatsapp: "{{ site_whatsapp }}",
   };
 </script>
-<script src="{% static 'js/cart-page.js' %}?v=15"></script>
+<script src="{% static 'js/cart-page.js' %}?v=16"></script>
 {% endblock %}
